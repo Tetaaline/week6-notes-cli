@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
+import chalk from "chalk"
 
 // Saved next to this script, so it works from any folder
 const NOTES_FILE = path.join(import.meta.dirname, "notes.json")
@@ -22,18 +23,19 @@ async function saveNotes(notes) {
 
 async function addNote(text) {
   if (!text) {
-    console.log('Please write the note, e.g. notes add "Buy airtime"')
+    console.error(chalk.red("Please write the note."))
+    console.log(chalk.dim('Example: notes add "Buy airtime"'))
     process.exit(1)
   }
   const notes = await loadJSON(NOTES_FILE, [])
   await saveNotes([...notes, text])
-  console.log(`Added: ${text}`)
+  console.log(chalk.green(`Added: ${text}`))
 }
 
 async function listNotes() {
   const notes = await loadJSON(NOTES_FILE, [])
   if (notes.length === 0) {
-    console.log("No notes yet.")
+    console.log(chalk.dim('No notes yet. Add one with: notes add "Buy airtime"'))
     return
   }
   notes.forEach((note, index) => console.log(`${index + 1}. ${note}`))
@@ -43,24 +45,27 @@ async function removeNote(number) {
   const notes = await loadJSON(NOTES_FILE, [])
   const index = Number(number) - 1
   if (!Number.isInteger(index) || index < 0 || index >= notes.length) {
-    console.log(`There is no note number ${number}.`)
+    console.error(chalk.red(`There is no note number ${number}.`))
+    console.log(chalk.dim("See the numbers with: notes list"))
     process.exit(1)
   }
   await saveNotes(notes.filter((note, i) => i !== index))
-  console.log(`Removed: ${notes[index]}`)
+  console.log(chalk.green(`Removed: ${notes[index]}`))
 }
 
 async function clearNotes() {
   await saveNotes([])
-  console.log("All notes cleared.")
+  console.log(chalk.green("All notes cleared."))
 }
 
 function showHelp() {
-  console.log(`Usage:
+  console.log(
+    chalk.dim(`Usage:
   notes add "Buy airtime"   add a note
   notes list                show all notes
   notes remove 2            remove note number 2
-  notes clear               remove all notes`)
+  notes clear               remove all notes`),
+  )
 }
 
 const [command, ...rest] = process.argv.slice(2)
@@ -74,6 +79,7 @@ if (command === "add") {
 } else if (command === "clear") {
   await clearNotes()
 } else {
+  console.error(chalk.red(`Unknown command: ${command || "(none)"}`))
   showHelp()
   process.exit(1)
 }
