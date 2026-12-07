@@ -46,3 +46,14 @@ This is the `package.json` from my Week 5 Day 3 Vite project (`week05-day3-es6-f
 | `@tailwindcss/vite` | dependency | The plugin that connects Tailwind to Vite so it builds the CSS. |
 
 **Dependencies vs devDependencies:** `dependencies` are packages the app needs when it runs, and `devDependencies` are only needed while developing or building. In my project Tailwind ended up in `dependencies` because I ran `npm install` without `-D`. Tailwind only runs at build time, so both Tailwind packages really belong in `devDependencies` (`npm install -D tailwindcss @tailwindcss/vite`), just like Vite. The built site still works either way, because the browser only gets the final CSS file.
+
+## 2. Semver drills
+
+A version is `MAJOR.MINOR.PATCH`. A major change can break things, a minor change adds features, and a patch fixes bugs.
+
+| Range | Meaning | 1.2.3 | 1.2.9 | 1.3.0 | 1.9.9 | 2.0.0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `^1.2.3` | Any 1.x.x from 1.2.3 up (minor + patch updates) | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `~1.2.3` | Any 1.2.x from 1.2.3 up (patch updates only) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| `1.2.3` | Exactly this version | ✅ | ❌ | ❌ | ❌ | ❌ |
+| `>=1.3.0` | 1.3.0 or anything newer, even major versions | ❌ | ❌ | ✅ | ✅ | ✅ |
