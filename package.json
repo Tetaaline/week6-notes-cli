@@ -1,0 +1,19 @@
+{
+  "name": "notes-cli",
+  "version": "1.0.0",
+  "description": "A small command-line notes app",
+  "type": "module",
+  "bin": {
+    "notes": "./bin/notes.js"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node bin/notes.js",
+    "dev": "node --watch bin/notes.js list",
+    "format": "prettier --write ."
+  },
+  "author": "Teta Aline",
+  "license": "ISC"
+}
